@@ -4,18 +4,16 @@
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-This repository contains the implementation of **ATLAS (Adaptive Target Layering Analysis Simulator)**, a simulation tool designed to analyze the effectiveness of Moving Target Defense (MTD) strategies in cybersecurity.
+This repository contains the implementation of **MTD-ATLAS (Adaptive Target Layering Analysis Simulator)**, a simulation tool designed to analyze the effectiveness of Moving Target Defense (MTD) strategies in cybersecurity.
 
 ## 📄 About the Project
 
-The main objective of this project is to simulate and analyze the **Mean Time To Attack (MTTA)** in systems that use adaptive configuration rotation. The simulator allows visualizing how the **Reconnaissance Time** influences the probability of successful attacks and system resilience.
-
-The project compares agent-based simulation results with analytical reference data (SPN Model), enabling validation of rotation strategies.
+The main objective of this project is to simulate and analyze operational scenario(s) of a system that uses MTD with the Diversity technique. The project compares agent-based simulation results with reference analytical data (SPN Model), allowing the validation of rotation strategies.
 
 ### 🎯 Specific Objectives
 - Simulate attack and defense scenarios in dynamic environments.
 - Analyze the impact of reconnaissance time (`t_recon`) on MTTA.
-- Compare simulation results (**ATLAS Simulation**) with theoretical models (**SPN Model**).
+- Compare simulation results (**MTD-ATLAS Simulation**) with theoretical models (**SPN Model**).
 - Visualize configuration rotation logic and MTTA curve construction in real-time.
 
 ## 📊 Data and Simulation
@@ -47,8 +45,8 @@ Ensure you have Python installed.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/PASID-ATLAS.git
-   cd PASID-ATLAS
+   git clone https://github.com/your-username/MTD-ATLAS.git
+   cd MTD-ATLAS
    ```
 
 2. Install dependencies:
