@@ -2,6 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 from matplotlib.patches import Circle, Rectangle, ConnectionPatch
+from scipy import stats
+import pandas as pd
 import random
 
 # ----------------------- MTD-ATLAS: Adaptive Target Layering Analysis Simulator ----------------------- #
@@ -147,3 +149,104 @@ ani = animation.FuncAnimation(fig, update, frames=len(T_RECON_VALUES),
 
 plt.tight_layout()
 plt.show()
+
+# -------------------------------------------------------------------------
+# FINAL STATIC PLOT (RESULT ONLY)
+# -------------------------------------------------------------------------
+fig_final, ax_final = plt.subplots(figsize=(8, 5))
+
+# Reference model (same style as animation)
+ax_final.errorbar(
+    ref_x, ref_y,
+    yerr=ref_err,
+    fmt='-o',
+    color='black',
+    alpha=0.3,
+    label='Modelo SPN (Ref)',
+    capsize=3
+)
+
+# Simulation result (same green as animation)
+yerr_sim = [val * 0.03 for val in ydata]
+ax_final.errorbar(
+    xdata, ydata,
+    yerr=yerr_sim,
+    fmt='o--',
+    color='#67b367',
+    ecolor='#67b367',
+    lw=2,
+    markersize=6,
+    alpha=0.8,
+    label='MTD-ATLAS',
+    capsize=3
+)
+
+ax_final.set_title("MTD-ATLAS – MTTA Final Curve", fontsize=13, fontweight='bold')
+ax_final.set_xlabel("Recognition Time (min)")
+ax_final.set_ylabel("MTTA (min)")
+ax_final.set_xlim(0, 220)
+ax_final.set_ylim(100, 380)
+ax_final.grid(True, linestyle=':', alpha=0.6)
+ax_final.legend(loc='upper left')
+
+plt.tight_layout()
+plt.show()
+
+# -------------------------------------------------------------------------
+# DATA
+# -------------------------------------------------------------------------
+spn_values = np.array(ref_y)[:len(ydata)]   # SPN (8 pontos)
+sim_values = np.array(ydata)                # MTD-ATLAS (8 pontos)
+
+n = len(spn_values)
+
+# -------------------------------------------------------------------------
+# BASIC STATISTICS
+# -------------------------------------------------------------------------
+mean_spn = np.mean(spn_values)
+std_spn = np.std(spn_values, ddof=1)
+
+mean_sim = np.mean(sim_values)
+std_sim = np.std(sim_values, ddof=1)
+
+# Differences (paired)
+diff = sim_values - spn_values
+mean_diff = np.mean(diff)
+std_diff = np.std(diff, ddof=1)
+
+# -------------------------------------------------------------------------
+# PAIRED T-TEST
+# -------------------------------------------------------------------------
+t_stat, p_value = stats.ttest_rel(sim_values, spn_values)
+
+# 95% Confidence Interval of the mean difference
+t_crit = stats.t.ppf(0.975, df=n-1)
+ci_low = mean_diff - t_crit * (std_diff / np.sqrt(n))
+ci_high = mean_diff + t_crit * (std_diff / np.sqrt(n))
+
+# -------------------------------------------------------------------------
+# RESULTS TABLE (2 lines: header + results)
+# -------------------------------------------------------------------------
+results_table = pd.DataFrame(
+    [[
+        mean_spn,
+        std_spn,
+        mean_sim,
+        std_sim,
+        f"[{ci_low:.3f}, {ci_high:.3f}]",
+        t_stat,
+        p_value
+    ]],
+    columns=[
+        "Mean SPN",
+        "Std SPN",
+        "Mean MTD-ATLAS",
+        "Std MTD-ATLAS",
+        "95% CI",
+        "t-stat",
+        "p-value"
+    ]
+)
+
+print("\nt-test\n")
+print(results_table.to_string(index=False))
