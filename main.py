@@ -6,7 +6,7 @@ from scipy import stats
 import pandas as pd
 import random
 
-# ----------------------- MTD-ATLAS: Adaptive Target Layering Analysis Simulator ----------------------- #
+# ----------------------- MTD-Sim ----------------------- #
 
 # -------------------------------------------------------------------------
 # DATASET AND CONFIGURATIONS
@@ -56,7 +56,7 @@ def run_simulation_batch(t_recon):
 # VISUALIZATION CONFIGURATION
 # -------------------------------------------------------------------------
 fig = plt.figure(figsize=(14, 7))
-fig.suptitle('MTD-ATLAS: Adaptive Target Layering Analysis Simulator', fontsize=16, fontweight='bold')
+fig.suptitle('MTD-Sim', fontsize=16, fontweight='bold')
 
 ax_sys = plt.subplot(1, 2, 1)
 ax_graph = plt.subplot(1, 2, 2)
@@ -84,7 +84,7 @@ ref_x = list(REFERENCE_DATA.keys())
 ref_y = list(REFERENCE_DATA.values())
 ref_err = [v * 0.03 for v in ref_y]
 
-ax_graph.errorbar(ref_x, ref_y, yerr=ref_err, fmt='-o', color='black', alpha=0.3, label='Modelo SPN (Ref)', capsize=3)
+ax_graph.errorbar(ref_x, ref_y, yerr=ref_err, fmt='-o', color='black', alpha=0.3, label='SPN Model', capsize=3)
 ax_graph.set_title("MTTA Curve Construction")
 ax_graph.set_xlabel("Recognition Time (min)")
 ax_graph.set_ylabel("MTTA (min)")
@@ -93,7 +93,7 @@ ax_graph.set_ylim(100, 380)
 ax_graph.grid(True, linestyle=':', alpha=0.6)
 
 xdata, ydata = [], []
-ln, = ax_graph.plot([], [], 'o--', color='#67b367', lw=2, alpha=0.8, label='MTD-ATLAS', markersize=6)
+ln, = ax_graph.plot([], [], 'o--', color='#67b367', lw=2, alpha=0.8, label='MTD-Sim', markersize=6)
 ax_graph.legend(loc='upper left')
 sim_err_container = None
 
@@ -162,7 +162,7 @@ ax_final.errorbar(
     fmt='-o',
     color='black',
     alpha=0.3,
-    label='Modelo SPN (Ref)',
+    label='SPN Model',
     capsize=3
 )
 
@@ -177,11 +177,11 @@ ax_final.errorbar(
     lw=2,
     markersize=6,
     alpha=0.8,
-    label='MTD-ATLAS',
+    label='MTD-Sim',
     capsize=3
 )
 
-ax_final.set_title("MTD-ATLAS – MTTA Final Curve", fontsize=13, fontweight='bold')
+ax_final.set_title("MTD-Sim - MTTA Final Curve", fontsize=13, fontweight='bold')
 ax_final.set_xlabel("Recognition Time (min)")
 ax_final.set_ylabel("MTTA (min)")
 ax_final.set_xlim(0, 220)
@@ -196,7 +196,7 @@ plt.show()
 # DATA
 # -------------------------------------------------------------------------
 spn_values = np.array(ref_y)[:len(ydata)]   # SPN (8 pontos)
-sim_values = np.array(ydata)                # MTD-ATLAS (8 pontos)
+sim_values = np.array(ydata)                # MTD-Sim (8 pontos)
 
 n = len(spn_values)
 
@@ -240,8 +240,8 @@ results_table = pd.DataFrame(
     columns=[
         "Mean SPN",
         "Std SPN",
-        "Mean MTD-ATLAS",
-        "Std MTD-ATLAS",
+        "Mean MTD-Sim",
+        "Std MTD-Sim",
         "95% CI",
         "t-stat",
         "p-value"
